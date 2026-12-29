@@ -74,4 +74,8 @@
   article td {
     @apply border border-slate-200 px-3 py-2 text-slate-600 dark:border-slate-700 dark:text-slate-300;
   }
+
+  article img {
+    @apply mx-auto my-6 max-w-full rounded-lg;
+  }
 }
