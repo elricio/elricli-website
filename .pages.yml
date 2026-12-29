@@ -35,6 +35,17 @@ content:
         label: 标签
         type: string
         list: true
+      - name: category
+        label: 分类
+        type: string
+      - name: author
+        label: 作者
+        type: string
+      - name: draft
+        label: 草稿（不发布）
+        type: boolean
+        default: false
+        description: 勾选后文章不会出现在线上站点；本地开发时仍可预览
       - name: slug
         label: URL slug
         type: string

@@ -8,6 +8,10 @@ const blog = defineCollection({
     description: z.string(),
     pubDate: z.coerce.date(),
     tags: z.array(z.string()).optional(),
+    category: z.string().optional(),
+    author: z.string().optional(),
+    // 草稿：构建产物中排除，本地 dev 可预览
+    draft: z.boolean().default(false),
     // 可选自定义 URL slug；缺省时回退到文件名（post.id）
     slug: z
       .string()
