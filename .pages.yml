@@ -37,7 +37,13 @@ content:
         list: true
       - name: category
         label: 分类
-        type: string
+        type: reference
+        description: 从下拉列表选择；需要新分类时先在侧栏「分类管理」中添加
+        options:
+          collection: categories
+          value: "{fields.name}"
+          label: "{fields.name}"
+          search: name
       - name: author
         label: 作者
         type: string
@@ -57,6 +63,17 @@ content:
       - name: body
         label: 正文
         type: rich-text
+
+  - name: categories
+    label: 分类管理
+    type: file
+    path: src/content/categories.json
+    list: true
+    fields:
+      - name: name
+        label: 分类名
+        type: string
+        required: true
 
   - name: projects
     label: 项目作品
