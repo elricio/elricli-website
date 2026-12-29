@@ -4,6 +4,7 @@ description: '从设计系统到组件封装，分享在大型项目中使用 Ta
 pubDate: 2024-05-20
 tags: ['Tailwind CSS', 'CSS', '工程化']
 slug: 'tailwind-engineering'
+category: '前端工程'
 ---
 
 Tailwind CSS 近年来已经成为我构建界面的首选工具。它的原子类方案看似繁琐，但在团队协作和长期维护中反而展现出独特优势。

@@ -6,6 +6,7 @@ tags:
   - AI
   - 认知卸载
   - 独立思考
+category: 认知科学
 draft: false
 slug: ai-cognitive-offloading
 ---

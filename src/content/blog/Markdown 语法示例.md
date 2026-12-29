@@ -4,6 +4,7 @@ description: '展示 Markdown 语法的基本使用方法，包括标题、字�
 pubDate: 2020-07-15
 tags: ['Markdown']
 slug: 'markdown-syntax-example'
+category: '开发工具'
 ---
 
 Markdown 是一种轻量级的「标记语言」。

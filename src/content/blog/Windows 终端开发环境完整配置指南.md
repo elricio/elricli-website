@@ -4,6 +4,7 @@ description: '介绍 Windows 终端开发环境的完整配置，包括安装必
 pubDate: 2026-04-20
 tags: ['Windows']
 slug: 'windows-config-guide'
+category: '开发工具'
 ---
 
 # Windows 终端开发环境完整配置指南
