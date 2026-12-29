@@ -6,6 +6,7 @@ tags:
   - AI
   - 认知卸载
   - 独立思考
+draft: false
 slug: ai-cognitive-offloading
 ---
 想象一下，你正在学习一门新的编程技术。
@@ -20,7 +21,7 @@ slug: ai-cognitive-offloading
 
 如果不能，那么昨天的几个小时究竟让你学会了什么？
 
-这可能是 AI 时代一个值得认真对待的矛盾：\*\*我们正在变得越来越擅长借助 AI 完成任务，却不一定变得越来越有能力独立完成这些任务。\*\*
+这可能是 AI 时代一个值得认真对待的矛盾：**我们正在变得越来越擅长借助 AI 完成任务，却不一定变得越来越有能力独立完成这些任务。**
 
 问题不在于 AI 是否足够聪明，而在于我们究竟把哪些事情交给了它。
 
@@ -41,7 +42,6 @@ A 使用计算器，30 秒得到了正确答案；B 没有使用计算器，花�
 把这个场景换成 AI 编程：
 
 - A 让 AI 生成完整代码，运行成功后直接交付。
-
 - B 让 AI 解释问题、提供思路，自己完成关键实现，并验证边界条件。
 
 两个人可能交付了质量相近的软件，但他们在这次任务中获得的能力，很可能并不相同。
@@ -67,15 +67,10 @@ AI 可以显著提高任务表现，却不一定让学习结果和迁移能力�
 例如：
 
 - 用日历记录日程，减少对时间和事件的记忆负担。
-
 - 用导航规划路线，减少空间定位和路径计算。
-
 - 用计算器完成复杂运算，减少工作记忆的消耗。
-
 - 用搜索引擎查找资料，减少信息检索成本。
-
 - 用 AI 编写代码，把部分代码生成和问题分解工作交给模型。
-
 - 用 AI 分析方案，把部分信息整合和推理工作交给模型。
 
 从某种意义上说，人类文明的发展史，也是一部不断将认知能力外部化的历史。
@@ -84,7 +79,7 @@ AI 可以显著提高任务表现，却不一定让学习结果和迁移能力�
 
 所以，认知卸载本身并不是问题。
 
-真正值得讨论的是：\*\*我们卸载的究竟是低价值的重复劳动，还是自己原本需要通过练习才能掌握的能力？\*\*
+真正值得讨论的是：**我们卸载的究竟是低价值的重复劳动，还是自己原本需要通过练习才能掌握的能力？**
 
 这两者有本质区别。
 
@@ -103,18 +98,14 @@ AI 可以显著提高任务表现，却不一定让学习结果和迁移能力�
 真正形成知识，往往需要经历几个过程：
 
 - **提取**：尝试从记忆中找回已有知识。
-
 - **解释**：用自己的语言重新说明原理。
-
 - **比较**：辨别相似概念之间的差异。
-
 - **修正**：发现原有理解中的错误，并调整认知。
-
 - **迁移**：将已经掌握的知识运用到新的情境。
 
 如果这些过程都由 AI 替你完成，你可能看懂了答案，却没有真正建立起解决问题的能力。
 
-这里还有一个容易被忽视的心理现象：\*\*熟悉感不等于掌握感。\*\*
+这里还有一个容易被忽视的心理现象：**熟悉感不等于掌握感。**
 
 阅读一段逻辑清晰的解释时，我们很容易产生「我已经理解了」的感觉。但关掉页面，让自己独立复述时，才会发现很多内容实际上并没有真正掌握。
 
@@ -184,7 +175,7 @@ AI 帮助你降低信息获取成本，但信息是否可靠、来源是否可�
 
 研究报告显示，与搜索引擎组相比，ChatGPT 组在信息选择上更多依赖 AI，自主感有所下降，平均学习结果也较差，尤其是在高阶批判性学习方面。
 
-\[查看研究论文（arXiv）\]([https://arxiv.org/abs/2606.11669](https://arxiv.org/abs/2606.11669))
+[查看研究论文（arXiv）](https://arxiv.org/abs/2606.11669)
 
 这项研究值得关注的地方，并不是简单地比较 ChatGPT 和 Google Search 谁更好，而是两种工具改变了信息获取的过程。
 
@@ -205,9 +196,7 @@ AI 帮助你降低信息获取成本，但信息是否可靠、来源是否可�
 研究最初纳入 180 名学生，最终有 168 人完成研究。实验比较了三种方式：
 
 - 不使用 AI；
-
 - 限制 AI 使用范围，并要求反思；
-
 - 开放式 AI 协作。
 
 研究发现，开放式 AI 协作组在有 AI 辅助的写作任务中表现较好。
@@ -216,7 +205,7 @@ AI 帮助你降低信息获取成本，但信息是否可靠、来源是否可�
 
 研究作者也指出，实验分组涉及的班级数量有限，因此不能将结果直接解释为确定的因果效应。
 
-\[阅读 Frontiers 论文全文\]([https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1906199/full](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1906199/full))
+[阅读 Frontiers 论文全文](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1906199/full)
 
 这项研究实际上揭示了一个很重要的问题：
 
@@ -232,7 +221,7 @@ AI 帮助你降低信息获取成本，但信息是否可靠、来源是否可�
 
 研究报告显示，向参与者明确反馈认知卸载对学习的潜在影响后，答案外包行为减少，后续测试表现也有所改善。
 
-\[阅读研究论文（arXiv）\]([https://arxiv.org/abs/2609.20143](https://arxiv.org/abs/2609.20143))
+[阅读研究论文（arXiv）](https://arxiv.org/abs/2609.20143)
 
 这项研究提供了另一个值得思考的方向：
 
@@ -245,17 +234,11 @@ AI 帮助你降低信息获取成本，但信息是否可靠、来源是否可�
 综合来看，目前的证据可以支持几个相对审慎的判断：
 
 | 判断 | 证据情况 |
-
 |---|---|
-
 | AI 可以提高部分任务的完成效率 | 有较多研究支持，效果取决于任务 |
-
 | AI 辅助表现不等于独立学习能力 | 有直接研究支持 |
-
 | 过度外包推理可能减少能力练习机会 | 有初步支持，受任务和设计影响 |
-
 | 使用 AI 必然导致认知退化 | 缺乏充分证据 |
-
 | 通过限制 AI 介入、增加反思，可以兼顾效率与学习 | 有初步支持，仍需更多研究 |
 
 所以，真正值得关注的不是要不要使用 AI，而是如何设计使用方式，让任务效率的提高不以牺牲长期能力为代价。
@@ -305,7 +288,6 @@ AI 帮助你降低信息获取成本，但信息是否可靠、来源是否可�
 这个理论关注的是一个人的两种能力水平：
 
 - 不依赖帮助，能够独立完成的事情；
-
 - 在他人指导或帮助下，能够完成但尚未独立掌握的事情。
 
 两者之间的差距，就是最近发展区。
@@ -412,13 +394,10 @@ AI 最有价值的位置，恰恰应该是区域 B。
 
 ## 九、延伸阅读
 
-1\. \[Learning by Chatting? Investigating the Impact of Generative AI on Information Seeking and Learning\]([https://arxiv.org/abs/2606.11669)（2026）：AI](https://arxiv.org/abs/2606.11669)（2026）：AI) 对话式信息获取与非正式学习的实地研究。
-
-2\. \[Layer-sensitive cognitive offloading in generative AI-assisted writing\]([https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1906199/full)（2026）：AI](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1906199/full)（2026）：AI) 辅助写作表现与独立无 AI 能力的比较研究。
-
-3\. \[Designing Against Deskilling\]([https://arxiv.org/abs/2609.20143)（2026）：通过元认知反馈减少认知卸载的预注册实验。](https://arxiv.org/abs/2609.20143)（2026）：通过元认知反馈减少认知卸载的预注册实验。)
-
-4\. \[Practicing Retrieval Facilitates Learning\]([https://www.annualreviews.org/content/journals/10.1146/annurev-psych-010419-051019)（2021）：关于提取练习如何促进长期记忆的心理学综述。](https://www.annualreviews.org/content/journals/10.1146/annurev-psych-010419-051019)（2021）：关于提取练习如何促进长期记忆的心理学综述。)
+1. [Learning by Chatting? Investigating the Impact of Generative AI on Information Seeking and Learning](https://arxiv.org/abs/2606.11669)（2026）：AI 对话式信息获取与非正式学习的实地研究。
+2. [Layer-sensitive cognitive offloading in generative AI-assisted writing](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1906199/full)（2026）：AI 辅助写作表现与独立无 AI 能力的比较研究。
+3. [Designing Against Deskilling](https://arxiv.org/abs/2609.20143)（2026）：通过元认知反馈减少认知卸载的预注册实验。
+4. [Practicing Retrieval Facilitates Learning](https://www.annualreviews.org/content/journals/10.1146/annurev-psych-010419-051019)（2021）：关于提取练习如何促进长期记忆的心理学综述。
 
 ---
 
