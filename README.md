@@ -4,26 +4,26 @@
 
 ## 页面
 
-- `/` 首页：个人简介、最新博客、精选项目
+- `/` 首页：个人简介、最新博客
 - `/about` 关于我：详细介绍、技术栈、经历
-- `/blog` 博客：技术文章列表
+- `/blog` 博客：技术文章列表（支持标签筛选）
 - `/blog/:slug` 博客文章详情（Markdown）
-- `/projects` 项目：作品集展示
+- `/projects` 项目：作品集展示（导航与首页入口已暂时隐藏，路由本身仍可访问）
 - `/contact` 联系：邮箱与社交媒体
 
 ## 项目结构
 
 ```text
 ├── src/
-│   ├── components/     # 可复用组件
-│   ├── content/        # 博客文章和项目数据
-│   ├── layouts/        # 页面布局
-│   ├── pages/          # 路由页面
-│   └── styles/         # 全局样式
-├── public/             # 静态资源
-├── astro.config.mjs
-├── content.config.ts   # 内容集合配置
-└── tailwind.config.mjs
+│   ├── components/         # 可复用组件
+│   ├── content/            # 博客文章（blog/）和项目数据（projects.json）
+│   ├── layouts/            # 页面布局
+│   ├── pages/              # 路由页面
+│   ├── styles/             # 全局样式（global.css 内通过 @import "tailwindcss" 接入 Tailwind v4）
+│   └── content.config.ts   # 内容集合配置（glob loader + Zod schema）
+├── public/                 # 静态资源
+├── astro.config.mjs        # Astro 配置（挂载 @tailwindcss/vite）
+└── tsconfig.json
 ```
 
 ## 本地开发
@@ -59,7 +59,15 @@ npm run build
 
 - **个人资料**：修改 `src/pages/about.astro`、`src/pages/contact.astro` 和 `src/components/Hero.astro`。
 - **项目**：编辑 `src/content/projects.json`。
-- **博客**：在 `src/content/blog/` 下新建 `.md` 文件，按现有格式添加 frontmatter。
+- **博客**：在 `src/content/blog/` 下新建 `.md` 文件（建议使用英文短横线命名，文件名会作为 `post.id` 和 URL slug，即 `/blog/<文件名>/`）。必须包含符合 `src/content.config.ts` 校验的 frontmatter：
+  ```markdown
+  ---
+  title: '文章标题'
+  description: '文章摘要'
+  pubDate: 2026-12-29
+  tags: ['可选标签']
+  ---
+  ```
 
 ## 技术栈
 
