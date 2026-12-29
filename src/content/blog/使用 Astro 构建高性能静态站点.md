@@ -3,6 +3,7 @@ title: '使用 Astro 构建高性能静态站点'
 description: '为什么我选择 Astro 作为个人站框架，以及它如何解决内容型站点的性能痛点。'
 pubDate: 2024-06-15
 tags: ['Astro', '前端性能', '静态站点']
+slug: 'astro-static-site'
 ---
 
 在内容型网站中，首屏速度和 SEO 往往是最关键的指标。传统框架为了交互性引入了沉重的客户端 JavaScript，而对于博客、文档或作品集来说，这些成本很多时候是不必要的。

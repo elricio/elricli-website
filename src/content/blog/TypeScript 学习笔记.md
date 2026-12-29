@@ -3,6 +3,7 @@ title: 'TypeScript 学习笔记'
 description: '记录学习 TypeScript 的过程中遇到的问题和解决方法。'
 pubDate: 2025-04-20
 tags: ['TypeScript']
+slug: 'typescript-learn-note'
 ---
 
 ## 基础知识

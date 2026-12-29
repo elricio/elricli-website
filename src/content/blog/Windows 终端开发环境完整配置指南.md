@@ -3,6 +3,7 @@ title: 'Windows 终端开发环境完整配置指南'
 description: '介绍 Windows 终端开发环境的完整配置，包括安装必要的 CLI 工具和设置。'
 pubDate: 2026-04-20
 tags: ['Windows']
+slug: 'windows-config-guide'
 ---
 
 # Windows 终端开发环境完整配置指南

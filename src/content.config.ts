@@ -7,7 +7,12 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
-    tags: z.array(z.string()).optional()
+    tags: z.array(z.string()).optional(),
+    // 可选自定义 URL slug；缺省时回退到文件名（post.id）
+    slug: z
+      .string()
+      .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'slug 只能包含小写字母、数字和连字符，如 ai-cognitive-offloading')
+      .optional()
   })
 });
 

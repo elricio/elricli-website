@@ -3,6 +3,7 @@ title: 'AI 越来越会替你思考，你为什么反而可能越来越不会思
 description: '认知卸载（Cognitive Offloading）：当 AI 替你完成任务，你究竟获得了能力，还是仅仅获得了结果？'
 pubDate: 2026-12-29
 tags: ['AI', '认知卸载', '独立思考']
+slug: 'ai-cognitive-offloading'
 ---
 
 # AI 越来越会替你思考，你为什么反而可能越来越不会思考？

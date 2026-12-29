@@ -3,6 +3,7 @@ title: 'Markdown 语法示例'
 description: '展示 Markdown 语法的基本使用方法，包括标题、字体、列表、任务列表、引用等。'
 pubDate: 2020-07-15
 tags: ['Markdown']
+slug: 'markdown-syntax-example'
 ---
 
 Markdown 是一种轻量级的「标记语言」。

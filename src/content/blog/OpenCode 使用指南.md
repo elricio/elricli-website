@@ -3,6 +3,7 @@ title: 'OpenCode 使用指南'
 description: '记录学习 OpenCode 的使用方法。'
 pubDate: 2026-05-20
 tags: ['OpenCode', 'Terminal', 'Vibe Coding']
+slug: 'openode-guide'
 ---
 
 # OpenCode 使用指南
