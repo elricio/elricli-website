@@ -1,0 +1,78 @@
+# Pages CMS 配置（https://pagescms.org）
+# 在 app.pagescms.org 用 GitHub 登录并选中本仓库后，即可在浏览器中编辑以下内容。
+# 本文件只描述“可编辑什么”，不影响 Astro 构建与部署。
+
+media:
+  input: public/media
+  output: /media
+
+content:
+  - name: blog
+    label: 博客文章
+    type: collection
+    path: src/content/blog
+    # 新文章默认以 slug 命名；创建时可手动改为中文标题文件名
+    filename:
+      template: "{fields.slug}.md"
+      field: true
+    view:
+      fields: [title, pubDate, slug]
+      primary: title
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: description
+        label: 摘要
+        type: text
+        required: true
+      - name: pubDate
+        label: 发布日期
+        type: date
+        required: true
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+      - name: slug
+        label: URL slug
+        type: string
+        required: true
+        description: 决定文章网址 /blog/<slug>/，只能用小写字母、数字和连字符
+        pattern:
+          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          message: 只能包含小写字母、数字和连字符，如 ai-cognitive-offloading
+      - name: body
+        label: 正文
+        type: rich-text
+
+  - name: projects
+    label: 项目作品
+    type: file
+    path: src/content/projects.json
+    list: true
+    fields:
+      - name: title
+        label: 项目名
+        type: string
+        required: true
+      - name: description
+        label: 简介
+        type: text
+        required: true
+      - name: tags
+        label: 技术标签
+        type: string
+        list: true
+      - name: github
+        label: GitHub 链接
+        type: string
+      - name: demo
+        label: 在线预览链接
+        type: string
+
+settings:
+  content:
+    # 保存时保留配置未描述的字段，避免误丢数据
+    merge: true
