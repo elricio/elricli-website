@@ -6,6 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import rehypeImageAttributes from './src/utils/rehype-images.mjs';
+import remarkMermaid from './src/utils/remark-mermaid.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -17,7 +18,7 @@ export default defineConfig({
   ],
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkMath],
+      remarkPlugins: [remarkMath, remarkMermaid],
       rehypePlugins: [rehypeKatex, rehypeImageAttributes]
     })
   },

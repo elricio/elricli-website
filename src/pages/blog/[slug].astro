@@ -143,4 +143,47 @@ const tocHeadings = headings.filter((heading) => heading.depth === 2 || heading.
   window.addEventListener('scroll', updateReadingProgress, { passive: true });
   window.addEventListener('resize', updateReadingProgress);
   updateReadingProgress();
+
+  // Mermaid 图表：仅当文章包含 ```mermaid 代码块时才加载 mermaid
+  const mermaidBlocks = Array.from(article?.querySelectorAll<HTMLElement>('pre.mermaid') ?? []);
+
+  if (mermaidBlocks.length > 0) {
+    const renderDiagrams = async () => {
+      const { default: mermaid } = await import('mermaid');
+      const isDark = document.documentElement.classList.contains('dark');
+
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: 'strict',
+        suppressErrorRendering: true,
+        theme: isDark ? 'dark' : 'neutral',
+        fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif'
+      });
+
+      for (const [index, block] of mermaidBlocks.entries()) {
+        const source = (block.dataset.source ?? block.textContent ?? '').trim();
+        block.dataset.source = source;
+        try {
+          const { svg } = await mermaid.render(`mermaid-diagram-${index}-${Date.now()}`, source);
+          block.innerHTML = svg;
+          delete block.dataset.mermaidError;
+        } catch (error) {
+          console.error('Mermaid render failed:', error);
+          block.textContent = source;
+          block.dataset.mermaidError = 'true';
+        }
+      }
+    };
+
+    void renderDiagrams().then(() => {
+      // 主题切换后按新配色重新渲染
+      let lastDark = document.documentElement.classList.contains('dark');
+      new MutationObserver(() => {
+        const dark = document.documentElement.classList.contains('dark');
+        if (dark === lastDark) return;
+        lastDark = dark;
+        void renderDiagrams();
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    });
+  }
 </script>
