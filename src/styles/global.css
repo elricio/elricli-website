@@ -425,6 +425,22 @@ body {
   text-align: center;
 }
 
+.article-body .katex {
+  font-size: 1.05em;
+}
+
+.article-body .katex-display {
+  margin: 1.6rem 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+.article-body .katex-display > .katex {
+  font-size: 1.1em;
+}
+
 @media (max-width: 640px) {
   .article-body {
     font-size: 1.0625rem;

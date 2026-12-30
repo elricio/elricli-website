@@ -3,6 +3,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import tailwindcss from '@tailwindcss/vite';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
 import rehypeImageAttributes from './src/utils/rehype-images.mjs';
 
 // https://astro.build/config
@@ -15,7 +17,8 @@ export default defineConfig({
   ],
   markdown: {
     processor: unified({
-      rehypePlugins: [rehypeImageAttributes]
+      remarkPlugins: [remarkMath],
+      rehypePlugins: [rehypeKatex, rehypeImageAttributes]
     })
   },
   vite: {
