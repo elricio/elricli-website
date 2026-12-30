@@ -8,9 +8,10 @@
   },
   {
     "title": "在线简历",
-    "description": "个人在线简历应用，使用 TypeScript 开发，展示工作经历、技能与项目成果，支持在线预览与打印。",
-    "tags": ["TypeScript", "HTML", "CSS"],
-    "github": "https://github.com/elricio/resume"
+    "description": "基于 React 与 TypeScript 构建的个人在线简历，展示工作经历、技术栈与项目成果。",
+    "tags": ["React", "TypeScript", "Vite"],
+    "github": "https://github.com/elricio/resume",
+    "demo": "https://resume.elricli.com"
   },
   {
     "title": "Vue 后台管理系统",

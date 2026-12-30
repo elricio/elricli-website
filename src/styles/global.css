@@ -225,6 +225,12 @@ body {
     line-height: 0.78;
     -webkit-text-stroke: 1px #737b69;
   }
+
+  .series-number--text {
+    font-size: clamp(5rem, 11vw, 8rem);
+    letter-spacing: -0.06em;
+    line-height: 0.85;
+  }
 }
 
 .article-body {

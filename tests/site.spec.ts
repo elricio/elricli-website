@@ -58,17 +58,48 @@ test('文章目录保留原标题且不添加重复编号', async ({ page }) => 
   await expect(firstTocItem.locator('a > span')).toHaveCount(1);
 });
 
-test('项目和联系页面只保留有效入口', async ({ page }) => {
+test('项目模块隐藏公开展示入口，简历链接指向可用地址', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('header a[href="/projects"]')).toHaveCount(0);
+  await expect(page.locator('footer a[href="/projects"]')).toHaveCount(0);
+
   await page.goto('/projects/');
-  await expect(page.getByRole('navigation', { name: '主导航' }).getByRole('link', { name: /项目/ })).toHaveAttribute('aria-current', 'page');
-  await expect(page.getByRole('heading', { name: 'Vue PDF 查看器' })).toHaveCount(0);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
   const resume = page.locator('article').filter({ has: page.getByRole('heading', { name: '在线简历' }) });
   await expect(resume.getByRole('link', { name: /GitHub/ })).toHaveAttribute('href', 'https://github.com/elricio/resume');
-  await expect(resume.getByRole('link', { name: /在线预览/ })).toHaveCount(0);
+  await expect(resume.getByRole('link', { name: /在线预览/ })).toHaveAttribute('href', 'https://resume.elricli.com');
+  await expect(resume).not.toContainText('支持在线预览与打印');
 
   await page.goto('/contact/');
   await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
   await expect(page.getByText('02 CHANNELS', { exact: true })).toBeVisible();
+});
+
+test('首页最新文章卡片使用文章自身分类和期号', async ({ page }) => {
+  await page.goto('/blog/');
+  const firstCard = page.locator('#post-grid .blog-card').first();
+  const expectedCategory = await firstCard.getAttribute('data-category');
+  const expectedTitle = (await firstCard.locator('h2').textContent())?.trim() ?? '';
+  const expectedHref = await firstCard.locator('a[href^="/blog/"]').first().getAttribute('href');
+  const issueMatch = expectedTitle.match(/第\s*(\d+)\s*期/);
+
+  await page.goto('/');
+  const feature = page.getByRole('complementary', { name: '最新文章' });
+  await expect(feature.locator('a')).toHaveAttribute('href', expectedHref ?? '');
+  await expect(feature.getByTestId('featured-label')).toHaveText(`${expectedCategory} · ${issueMatch ? '最新一期' : '最新文章'}`);
+  await expect(feature.locator('.series-number')).toHaveText(issueMatch ? String(Number(issueMatch[1])).padStart(2, '0') : 'NEW');
+});
+
+test('OpenCode 文章使用正确 slug 并为旧地址保留 301 规则', async ({ page }) => {
+  await page.goto('/blog/opencode-guide/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('OpenCode');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://elricli.com/blog/opencode-guide/');
+
+  const redirects = await page.request.get('/_redirects');
+  expect(redirects.ok()).toBe(true);
+  const rules = await redirects.text();
+  expect(rules).toContain('/blog/openode-guide/ /blog/opencode-guide/ 301');
+  expect(rules).toContain('/blog/openode-guide /blog/opencode-guide/ 301');
 });
 
 test('主题选择会保存，并在刷新后恢复', async ({ page }) => {
@@ -118,7 +149,7 @@ test('文章包含 SEO 元数据、图片尺寸和翻页导航', async ({ page }
 
 test('核心页面在手机和平板宽度下不会出现横向溢出', async ({ page }) => {
   const widths = [320, 390, 768];
-  const paths = ['/', '/blog/', '/about/', '/contact/', '/projects/', '/blog/path-dependence-lock-in/'];
+  const paths = ['/', '/blog/', '/about/', '/contact/', '/blog/opencode-guide/', '/blog/path-dependence-lock-in/'];
 
   for (const width of widths) {
     await page.setViewportSize({ width, height: 844 });
@@ -146,5 +177,8 @@ test('RSS、robots 和 sitemap 可访问且包含文章地址', async ({ request
   expect(sitemap.ok()).toBe(true);
   const sitemapText = await sitemap.text();
   expect(sitemapText).toContain('https://elricli.com/blog/path-dependence-lock-in/');
+  expect(sitemapText).toContain('https://elricli.com/blog/opencode-guide/');
+  expect(sitemapText).not.toContain('openode-guide');
+  expect(sitemapText).not.toContain('/projects');
   expect(sitemapText).not.toContain('/404');
 });

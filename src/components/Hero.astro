@@ -7,7 +7,9 @@ interface Props {
 }
 
 const { latestPost, postCount } = Astro.props;
-const seriesNumber = latestPost.data.title.match(/第\s*(\d+)\s*期/)?.[1] ?? '—';
+const issueMatch = latestPost.data.title.match(/第\s*(\d+)\s*期/);
+const issueNumber = issueMatch ? String(Number(issueMatch[1])).padStart(2, '0') : null;
+const featureLabel = `${latestPost.data.category} · ${issueNumber ? '最新一期' : '最新文章'}`;
 ---
 
 <section class="border-b border-[var(--line)]">
@@ -53,13 +55,13 @@ const seriesNumber = latestPost.data.title.match(/第\s*(\d+)\s*期/)?.[1] ?? '�
       >
         <div class="flex items-start justify-between">
           <div>
-            <p class="text-[10px] font-semibold tracking-[0.22em] text-[#b4b7aa]">CURRENT SERIES</p>
-            <p class="mt-2 text-xs text-[#898f81]">认知科学 · 最新一期</p>
+            <p class="text-[10px] font-semibold tracking-[0.22em] text-[#b4b7aa]">{issueNumber ? 'CURRENT SERIES' : 'LATEST WRITING'}</p>
+            <p class="mt-2 text-xs text-[#898f81]" data-testid="featured-label">{featureLabel}</p>
           </div>
           <span class="h-2 w-2 bg-[#df9074]"></span>
         </div>
 
-        <div class="series-number" aria-hidden="true">{seriesNumber}</div>
+        <div class:list={['series-number', !issueNumber && 'series-number--text']} aria-hidden="true">{issueNumber ?? 'NEW'}</div>
 
         <div>
           <p class="mb-4 text-[10px] tracking-[0.18em] text-[#b4b7aa]">LATEST ESSAY</p>

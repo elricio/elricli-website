@@ -10,7 +10,7 @@ export default defineConfig({
   site: 'https://elricli.com',
   integrations: [
     sitemap({
-      filter: (page) => !/^\/404\/?$/.test(new URL(page).pathname)
+      filter: (page) => !/^\/(404|projects)\/?$/.test(new URL(page).pathname)
     })
   ],
   markdown: {

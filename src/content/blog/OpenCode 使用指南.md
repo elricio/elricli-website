@@ -3,11 +3,9 @@ title: 'OpenCode 使用指南'
 description: '记录学习 OpenCode 的使用方法。'
 pubDate: 2026-05-20
 tags: ['OpenCode', 'Terminal', 'Vibe Coding']
-slug: 'openode-guide'
+slug: 'opencode-guide'
 category: '开发工具'
 ---
-
-# OpenCode 使用指南
 
 > OpenCode 是一款运行在终端中的 AI 编程助手（Terminal User Interface），提供键盘驱动的编码体验。本指南基于 v1.18.1 整理。
 >

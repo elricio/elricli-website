@@ -8,7 +8,7 @@
 - `/about` 关于我：详细介绍、技术栈、经历
 - `/blog` 博客：技术文章列表（支持标签筛选）
 - `/blog/:slug` 博客文章详情（Markdown）
-- `/projects` 项目：作品集展示（主导航与页脚均可访问）
+- `/projects` 项目：作品集展示（导航与页脚入口暂时隐藏；页面保留为 `noindex` 且不进入 sitemap）
 - `/contact` 联系：邮箱与社交媒体
 
 ## 项目结构
@@ -83,7 +83,8 @@ npm test
   draft: false
   ---
   ```
-  新分类需先添加到 `src/content/categories.json`。构建会检查必填字段、分类合法性和 slug 是否重复。
+
+  新分类需先添加到 `src/content/categories.json`。构建会检查必填字段、分类合法性和 slug 是否重复。确需修改已发布文章的 `slug` 时，必须在 `public/_redirects` 中为旧地址配置 301 重定向。
 
 ## 技术栈
 
