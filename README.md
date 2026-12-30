@@ -43,6 +43,18 @@ npm run build
 
 构建产物输出到 `./dist/` 目录。
 
+## 质量检查
+
+```bash
+npm run check
+npx playwright install chromium
+npm test
+```
+
+`npm test` 会自动构建并启动本地预览，覆盖博客筛选、主题持久化、移动菜单、文章 SEO 和订阅文件。GitHub Actions 会在推送和 Pull Request 时执行类型检查、构建及交互测试。
+
+站点同时生成 `/sitemap-index.xml`、`/robots.txt` 和 `/rss.xml`。
+
 ## 部署到 Cloudflare Pages
 
 1. 将代码推送到 GitHub 仓库。
@@ -59,15 +71,19 @@ npm run build
 
 - **个人资料**：修改 `src/pages/about.astro`、`src/pages/contact.astro` 和 `src/components/Hero.astro`。
 - **项目**：编辑 `src/content/projects.json`。
-- **博客**：在 `src/content/blog/` 下新建 `.md` 文件（建议使用英文短横线命名，文件名会作为 `post.id` 和 URL slug，即 `/blog/<文件名>/`）。必须包含符合 `src/content.config.ts` 校验的 frontmatter：
+- **博客**：在 `src/content/blog/` 下新建 `.md` 文件。必须包含符合 `src/content.config.ts` 校验的 frontmatter；`slug` 是文章的唯一稳定地址 `/blog/<slug>/`，创建后不要随意修改：
   ```markdown
   ---
   title: '文章标题'
-  description: '文章摘要'
+  description: '文章摘要，至少 10 个字符'
   pubDate: 2026-12-29
+  slug: 'article-url-slug'
+  category: '前端工程'
   tags: ['可选标签']
+  draft: false
   ---
   ```
+  新分类需先添加到 `src/content/categories.json`。构建会检查必填字段、分类合法性和 slug 是否重复。
 
 ## 技术栈
 

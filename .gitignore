@@ -57,10 +57,12 @@ ehthumbs.db
 Thumbs.db
 Desktop.ini
 
-# 测试覆盖率
+# 测试覆盖率与运行产物
 coverage/
 *.lcov
 .nyc_output/
+playwright-report/
+test-results/
 
 # 缓存
 .cache/

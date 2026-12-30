@@ -31,6 +31,10 @@ content:
         label: 发布日期
         type: date
         required: true
+      - name: updatedDate
+        label: 更新日期
+        type: date
+        description: 可选；仅在内容有实质更新时填写
       - name: tags
         label: 标签
         type: string

@@ -1,48 +1,66 @@
 ---
-import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import { formatPostDate, getBlogPosts, getBlogUrl, toDateAttribute, type BlogPost } from '../../utils/blog';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
-  return posts.map((post) => ({
-    params: { slug: post.data.slug ?? post.id },
-    props: { post }
+  const posts = await getBlogPosts();
+  return posts.map((post, index) => ({
+    params: { slug: post.data.slug },
+    props: {
+      post,
+      newerPost: posts[index - 1],
+      olderPost: posts[index + 1]
+    }
   }));
 }
 
 type Props = {
-  post: CollectionEntry<'blog'>;
+  post: BlogPost;
+  newerPost?: BlogPost;
+  olderPost?: BlogPost;
 };
 
-const { post } = Astro.props;
+const { post, newerPost, olderPost } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<Layout title={`${post.data.title} | Elric Li`} description={post.data.description}>
+<Layout
+  title={`${post.data.title} | Elric Li`}
+  description={post.data.description}
+  type="article"
+  publishedTime={post.data.pubDate}
+  modifiedTime={post.data.updatedDate}
+  author={post.data.author}
+  tags={post.data.tags}
+>
   <Header />
 
-  <main class="mx-auto max-w-3xl px-6 py-16 md:py-24">
+  <main id="main-content" class="mx-auto max-w-3xl px-6 py-16 md:py-24">
     <article>
       <header class="mb-10">
-        <div class="flex items-center gap-3">
-          <time class="text-sm font-medium text-slate-500 dark:text-slate-400">
-            {post.data.pubDate.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })}
+        <div class="flex flex-wrap items-center gap-3">
+          <time datetime={toDateAttribute(post.data.pubDate)} class="text-sm font-medium text-slate-500 dark:text-slate-400">
+            {formatPostDate(post.data.pubDate)}
           </time>
           {
-            post.data.category && (
-              <span class="rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
-                {post.data.category}
+            post.data.updatedDate && (
+              <span class="text-sm text-slate-500 dark:text-slate-400">
+                更新于 <time datetime={toDateAttribute(post.data.updatedDate)}>{formatPostDate(post.data.updatedDate)}</time>
               </span>
             )
           }
+          <span class="rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+            {post.data.category}
+          </span>
         </div>
         <h1 class="mb-4 mt-2 text-3xl font-bold md:text-4xl">{post.data.title}</h1>
         <p class="text-lg text-slate-600 dark:text-slate-300">{post.data.description}</p>
 
         {
-          post.data.tags && (
+          post.data.tags.length > 0 && (
             <div class="mt-4 flex flex-wrap gap-2">
               {post.data.tags.map((tag) => (
                 <span class="rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
@@ -57,11 +75,30 @@ const { Content } = await render(post);
       <Content />
     </article>
 
-    <div class="mt-12">
+    <nav class="mt-12 border-t border-slate-200 pt-6 dark:border-slate-800" aria-label="文章导航">
       <a href="/blog" class="text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400">
         &larr; 返回博客列表
       </a>
-    </div>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        {
+          olderPost && (
+            <a href={getBlogUrl(olderPost)} class="rounded-lg border border-slate-200 p-4 transition-colors hover:border-indigo-400 dark:border-slate-800 dark:hover:border-indigo-500">
+              <span class="block text-xs text-slate-500 dark:text-slate-400">较早一篇</span>
+              <span class="mt-1 block text-sm font-semibold">{olderPost.data.title}</span>
+            </a>
+          )
+        }
+        {
+          newerPost && (
+            <a href={getBlogUrl(newerPost)} class="rounded-lg border border-slate-200 p-4 transition-colors hover:border-indigo-400 dark:border-slate-800 dark:hover:border-indigo-500 sm:text-right">
+              <span class="block text-xs text-slate-500 dark:text-slate-400">较新一篇</span>
+              <span class="mt-1 block text-sm font-semibold">{newerPost.data.title}</span>
+            </a>
+          )
+        }
+      </div>
+    </nav>
   </main>
 
   <Footer />

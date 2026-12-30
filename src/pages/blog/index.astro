@@ -3,11 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import BlogCard from '../../components/BlogCard.astro';
-import { getCollection } from 'astro:content';
+import { getBlogPosts } from '../../utils/blog';
 
-const posts = (await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
+const posts = await getBlogPosts();
 
 const UNCATEGORIZED = '未分类';
 
@@ -37,7 +35,7 @@ const tagCategories = Object.fromEntries(
 <Layout title="博客 | Elric Li" description="Elric Li 的技术博客，记录前端开发、工程化与项目复盘。">
   <Header />
 
-  <main class="mx-auto max-w-5xl px-6 py-16 md:py-24">
+  <main id="main-content" class="mx-auto max-w-5xl px-6 py-16 md:py-24">
     <h1 class="mb-4 text-3xl font-bold md:text-4xl">博客</h1>
     <p class="mb-6 max-w-2xl text-slate-600 dark:text-slate-300">
       记录技术思考、学习笔记和项目复盘。内容主要围绕前端工程化、性能优化与产品设计。
@@ -87,7 +85,7 @@ const tagCategories = Object.fromEntries(
     </div>
 
     <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="post-grid">
-      {posts.map((post) => <BlogCard post={post} />)}
+      {posts.map((post) => <BlogCard post={post} headingLevel="h2" />)}
     </div>
 
     <p id="empty-state" class="hidden text-slate-600 dark:text-slate-400">

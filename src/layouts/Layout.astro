@@ -4,12 +4,50 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  type?: 'website' | 'article';
+  image?: string;
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  author?: string;
+  tags?: string[];
+  noindex?: boolean;
 }
 
 const {
   title = 'Elric Li',
-  description = '前端开发工程师 Elric Li 的个人主页，分享技术博客与项目作品。'
+  description = '前端开发工程师 Elric Li 的个人主页，分享技术博客与项目作品。',
+  type = 'website',
+  image,
+  publishedTime,
+  modifiedTime,
+  author = 'Elric Li',
+  tags = [],
+  noindex = false
 } = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const socialImageURL = image ? new URL(image, Astro.site) : undefined;
+const structuredData = type === 'article' && publishedTime
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: title,
+      description,
+      url: canonicalURL.href,
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': canonicalURL.href
+      },
+      datePublished: publishedTime.toISOString(),
+      ...(modifiedTime ? { dateModified: modifiedTime.toISOString() } : {}),
+      author: {
+        '@type': 'Person',
+        name: author
+      },
+      ...(tags.length > 0 ? { keywords: tags.join(',') } : {}),
+      ...(socialImageURL ? { image: socialImageURL.href } : {})
+    }
+  : undefined;
 ---
 
 <!doctype html>
@@ -20,14 +58,46 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <title>{title}</title>
 
-    <!-- 阻止主题闪烁：在渲染前跟随系统 -->
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Elric Li 的博客" href={new URL('rss.xml', Astro.site)} />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#020617" />
+
+    <meta property="og:site_name" content="Elric Li" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    {socialImageURL && <meta property="og:image" content={socialImageURL} />}
+    <meta name="twitter:card" content={socialImageURL ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {socialImageURL && <meta name="twitter:image" content={socialImageURL} />}
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
+
+    {structuredData && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+    )}
+
+    <!-- 渲染前应用已保存主题；未手动选择时跟随系统 -->
     <script is:inline>
       (function() {
-        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          document.documentElement.classList.add('dark');
-        }
+        let savedTheme = null;
+        try {
+          savedTheme = localStorage.getItem('theme');
+        } catch {}
+
+        const dark = savedTheme === 'dark' || (
+          savedTheme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches
+        );
+        document.documentElement.classList.toggle('dark', dark);
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
       })();
     </script>
   </head>

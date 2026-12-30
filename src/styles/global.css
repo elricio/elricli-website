@@ -3,6 +3,10 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-indigo-600 dark:outline-indigo-400;
+  }
+
   article h1,
   article h2,
   article h3,
@@ -64,7 +68,7 @@
   }
 
   article table {
-    @apply mb-4 w-full border-collapse text-sm;
+    @apply mb-4 block w-full max-w-full overflow-x-auto border-collapse text-sm;
   }
 
   article th {
@@ -76,6 +80,17 @@
   }
 
   article img {
-    @apply mx-auto my-6 max-w-full rounded-lg;
+    @apply mx-auto my-6 h-auto max-w-full rounded-lg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
