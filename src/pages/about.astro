@@ -3,77 +3,104 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-const skills = [
-  'JavaScript (ES6+)',
-  'TypeScript',
-  'React',
-  'Vue',
-  'Next.js',
-  'Nuxt.js',
-  'Vite',
-  'Webpack',
-  'Tailwind CSS',
-  'SCSS',
-  'Node.js',
-  'Jest / Vitest',
-  'Git',
-  'CI/CD'
+const skillGroups = [
+  { label: '语言与框架', items: ['JavaScript (ES6+)', 'TypeScript', 'React', 'Vue', 'Next.js', 'Nuxt.js'] },
+  { label: '工程化', items: ['Vite', 'Webpack', 'Tailwind CSS', 'SCSS', 'Node.js'] },
+  { label: '质量与交付', items: ['Jest / Vitest', 'Git', 'CI/CD'] }
+];
+
+const experiences = [
+  {
+    period: '2022 — 至今',
+    role: '前端开发工程师',
+    company: '某房地产经纪公司',
+    description: '负责核心业务系统的前端架构设计与开发，包括经纪人作业平台、房源管理系统、数据可视化看板。推动 TypeScript 与自动化测试落地，持续改进代码质量和团队协作。'
+  },
+  {
+    period: '2018 — 2022',
+    role: '前端开发工程师',
+    company: '某房地产经纪公司',
+    description: '负责公司官网及经纪人作业系统的前端开发与维护，参与模块化改造和移动端适配，持续优化页面加载速度和用户体验。'
+  },
+  {
+    period: '2016 — 2018',
+    role: '前端开发工程师',
+    company: '四翼鸟科技有限公司',
+    description: '负责数字营销 JavaScript 脚本及 SDK 的研发，包括广告追踪、数据采集、事件监测等核心模块，关注脚本性能、兼容性与大规模业务下的稳定运行。'
+  }
 ];
 ---
 
 <Layout title="关于我 | Elric Li" description="了解前端开发工程师 Elric Li 的技术背景与经历。">
   <Header />
 
-  <main id="main-content" class="mx-auto max-w-3xl px-6 py-16 md:py-24">
-    <h1 class="mb-6 text-3xl font-bold md:text-4xl">关于我</h1>
-
-    <div class="max-w-none">
-      <p class="text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-        你好，我是 <strong>Elric Li</strong>，一名热爱技术与设计的前端开发工程师。我喜欢把复杂的交互拆成清晰的代码，也关注性能、可访问性和用户体验。
-      </p>
-
-      <p class="leading-relaxed text-slate-600 dark:text-slate-300">
-        工作之余，我会在这里记录学习心得、项目复盘和技术观察。如果你对我的经历或某个项目感兴趣，欢迎通过
-        <a href="/contact" class="text-indigo-600 hover:underline dark:text-indigo-400">联系页面</a>
-        找到我。
-      </p>
-    </div>
-
-    <h2 class="mb-4 mt-12 text-xl font-bold">技术栈</h2>
-    <div class="flex flex-wrap gap-3">
-      {
-        skills.map((skill) => (
-          <span class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
-            {skill}
-          </span>
-        ))
-      }
-    </div>
-
-    <h2 class="mb-4 mt-12 text-xl font-bold">经历</h2>
-    <ul class="space-y-4">
-      <li class="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-        <div class="font-semibold">前端开发工程师</div>
-        <div class="text-sm text-slate-500 dark:text-slate-400">某房地产经纪公司 · 2022 - 至今</div>
-        <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-          负责公司核心业务系统的前端架构设计与开发，包括经纪人作业平台、房源管理系统、数据可视化看板等。推动工程化建设，引入 TypeScript 和自动化测试，提升代码质量和团队协作效率。
+  <main id="main-content" class="site-container py-16 md:py-24">
+    <header class="grid gap-10 border-b border-[var(--line)] pb-14 md:grid-cols-[0.65fr_1.35fr] md:pb-20">
+      <div>
+        <p class="eyebrow mb-5">About</p>
+        <h1 class="display-serif text-6xl md:text-8xl">关于</h1>
+      </div>
+      <div class="max-w-2xl md:pt-8">
+        <p class="display-serif text-3xl leading-[1.55] md:text-4xl">
+          把复杂的交互拆成清晰的代码，<br class="hidden md:block" />也把模糊的问题拆成清晰的判断。
         </p>
-      </li>
-      <li class="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-        <div class="font-semibold">前端开发工程师</div>
-        <div class="text-sm text-slate-500 dark:text-slate-400">某房地产经纪公司 · 2018 - 2022</div>
-        <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-          负责公司官网及经纪人作业系统的前端开发与维护，参与模块化改造和移动端适配，持续优化页面加载速度和用户体验。
+        <p class="mt-8 text-base leading-8 text-[var(--muted)]">
+          你好，我是 <strong class="font-semibold text-[var(--ink)]">Elric Li</strong>，一名热爱技术与设计的前端开发工程师。
+          我关注性能、可访问性和用户体验，也在这里记录学习心得、项目复盘和技术观察。
         </p>
-      </li>
-      <li class="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-        <div class="font-semibold">前端开发工程师</div>
-        <div class="text-sm text-slate-500 dark:text-slate-400">四翼鸟科技有限公司 · 2016 - 2018</div>
-        <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-          负责数字营销核心 JavaScript 脚本及 SDK 的研发，包括广告追踪、数据采集、事件监测等核心模块的架构设计与实现。与产品、运营团队紧密协作，持续优化脚本性能和兼容性，支撑大规模营销业务的稳定运行。
-        </p>
-      </li>
-    </ul>
+      </div>
+    </header>
+
+    <section class="grid gap-10 py-16 md:grid-cols-[0.65fr_1.35fr] md:py-20" aria-labelledby="skills-title">
+      <div>
+        <p class="eyebrow">01 / Capabilities</p>
+        <h2 id="skills-title" class="display-serif mt-4 text-3xl">技术与工具</h2>
+      </div>
+      <div class="grid gap-10 sm:grid-cols-3">
+        {
+          skillGroups.map((group) => (
+            <div class="border-t border-[var(--line)] pt-5">
+              <h3 class="text-xs font-semibold text-[var(--accent)]">{group.label}</h3>
+              <ul class="mt-5 space-y-3 text-sm leading-6 text-[var(--muted)]">
+                {group.items.map((skill) => <li>{skill}</li>)}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="grid gap-10 border-t border-[var(--line)] py-16 md:grid-cols-[0.65fr_1.35fr] md:py-20" aria-labelledby="experience-title">
+      <div>
+        <p class="eyebrow">02 / Experience</p>
+        <h2 id="experience-title" class="display-serif mt-4 text-3xl">工作经历</h2>
+      </div>
+      <ol>
+        {
+          experiences.map((experience) => (
+            <li class="grid gap-4 border-t border-[var(--line)] py-7 first:pt-0 sm:grid-cols-[130px_1fr] sm:gap-8">
+              <time class="text-[11px] tracking-[0.08em] text-[var(--faint)]">{experience.period}</time>
+              <div>
+                <h3 class="display-serif text-2xl">{experience.role}</h3>
+                <p class="mt-1 text-xs text-[var(--accent)]">{experience.company}</p>
+                <p class="mt-4 text-sm leading-7 text-[var(--muted)]">{experience.description}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="mt-4 flex flex-col justify-between gap-6 bg-[#20251f] p-8 text-[#f2eee5] md:flex-row md:items-center md:p-12">
+      <div>
+        <p class="text-[10px] tracking-[0.2em] text-[#b4b7aa]">GET IN TOUCH</p>
+        <h2 class="display-serif mt-3 text-3xl">有值得聊的问题？</h2>
+      </div>
+      <a href="/contact" class="group flex items-center gap-4 text-sm text-[#f2eee5]">
+        联系我
+        <span class="flex h-10 w-10 items-center justify-center rounded-full border border-[#596052] transition-colors group-hover:border-[#df9074] group-hover:text-[#df9074]" aria-hidden="true">↗</span>
+      </a>
+    </section>
   </main>
 
   <Footer />

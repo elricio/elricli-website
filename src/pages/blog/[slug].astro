@@ -24,7 +24,8 @@ type Props = {
 };
 
 const { post, newerPost, olderPost } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const tocHeadings = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 ---
 
 <Layout
@@ -36,70 +37,110 @@ const { Content } = await render(post);
   author={post.data.author}
   tags={post.data.tags}
 >
+  <div id="reading-progress" class="fixed left-0 top-0 z-[70] h-[2px] w-0 bg-[var(--accent)]" aria-hidden="true"></div>
   <Header />
 
-  <main id="main-content" class="mx-auto max-w-3xl px-6 py-16 md:py-24">
-    <article>
-      <header class="mb-10">
-        <div class="flex flex-wrap items-center gap-3">
-          <time datetime={toDateAttribute(post.data.pubDate)} class="text-sm font-medium text-slate-500 dark:text-slate-400">
-            {formatPostDate(post.data.pubDate)}
-          </time>
+  <main id="main-content" class="site-container py-12 md:py-20">
+    <div class="mx-auto max-w-4xl">
+      <a href="/blog" class="group inline-flex items-center gap-3 text-xs text-[var(--muted)] hover:text-[var(--accent)]">
+        <span class="transition-transform group-hover:-translate-x-1" aria-hidden="true">←</span>
+        返回写作
+      </a>
+
+      <header class="mt-10 border-b border-[var(--line)] pb-12 md:mt-14 md:pb-16">
+        <div class="mb-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] tracking-[0.08em] text-[var(--faint)]">
+          <span class="eyebrow">{post.data.category}</span>
+          <time datetime={toDateAttribute(post.data.pubDate)}>{formatPostDate(post.data.pubDate)}</time>
           {
             post.data.updatedDate && (
-              <span class="text-sm text-slate-500 dark:text-slate-400">
-                更新于 <time datetime={toDateAttribute(post.data.updatedDate)}>{formatPostDate(post.data.updatedDate)}</time>
-              </span>
+              <span>更新于 <time datetime={toDateAttribute(post.data.updatedDate)}>{formatPostDate(post.data.updatedDate)}</time></span>
             )
           }
-          <span class="rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
-            {post.data.category}
-          </span>
         </div>
-        <h1 class="mb-4 mt-2 text-3xl font-bold md:text-4xl">{post.data.title}</h1>
-        <p class="text-lg text-slate-600 dark:text-slate-300">{post.data.description}</p>
+
+        <h1 class="display-serif text-[clamp(2.5rem,5.6vw,4.9rem)] leading-[1.2]">{post.data.title}</h1>
+        <p class="mt-7 max-w-3xl text-base leading-8 text-[var(--muted)] md:text-lg md:leading-9">{post.data.description}</p>
 
         {
           post.data.tags.length > 0 && (
-            <div class="mt-4 flex flex-wrap gap-2">
+            <div class="mt-8 flex flex-wrap gap-x-5 gap-y-2">
               {post.data.tags.map((tag) => (
-                <span class="rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                  {tag}
-                </span>
+                <a href={`/blog?tag=${encodeURIComponent(tag)}`} class="text-[11px] text-[var(--faint)] hover:text-[var(--accent)]">
+                  #{tag}
+                </a>
               ))}
             </div>
           )
         }
       </header>
+    </div>
 
-      <Content />
-    </article>
+    <div class="mx-auto mt-12 grid max-w-6xl gap-12 md:mt-16 lg:grid-cols-[180px_minmax(0,720px)] lg:justify-center lg:gap-16">
+      {
+        tocHeadings.length > 1 && (
+          <aside class="hidden lg:block">
+            <nav class="sticky top-28 border-t border-[var(--line)] pt-5" aria-label="本文目录">
+              <p class="eyebrow mb-5">On this page</p>
+              <ol class="space-y-3">
+                {tocHeadings.map((heading) => (
+                  <li class:list={[heading.depth === 3 && 'pl-3']} data-depth={heading.depth}>
+                    <a href={`#${heading.slug}`} class="group flex gap-2 text-[11px] leading-5 text-[var(--faint)] transition-colors hover:text-[var(--accent)]">
+                      <span>{heading.text}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </aside>
+        )
+      }
 
-    <nav class="mt-12 border-t border-slate-200 pt-6 dark:border-slate-800" aria-label="文章导航">
-      <a href="/blog" class="text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400">
-        &larr; 返回博客列表
-      </a>
+      <article class="article-body min-w-0">
+        <Content />
+      </article>
+    </div>
 
-      <div class="mt-6 grid gap-4 sm:grid-cols-2">
-        {
-          olderPost && (
-            <a href={getBlogUrl(olderPost)} class="rounded-lg border border-slate-200 p-4 transition-colors hover:border-indigo-400 dark:border-slate-800 dark:hover:border-indigo-500">
-              <span class="block text-xs text-slate-500 dark:text-slate-400">较早一篇</span>
-              <span class="mt-1 block text-sm font-semibold">{olderPost.data.title}</span>
-            </a>
-          )
-        }
-        {
-          newerPost && (
-            <a href={getBlogUrl(newerPost)} class="rounded-lg border border-slate-200 p-4 transition-colors hover:border-indigo-400 dark:border-slate-800 dark:hover:border-indigo-500 sm:text-right">
-              <span class="block text-xs text-slate-500 dark:text-slate-400">较新一篇</span>
-              <span class="mt-1 block text-sm font-semibold">{newerPost.data.title}</span>
-            </a>
-          )
-        }
-      </div>
-    </nav>
+    <div class="mx-auto mt-16 max-w-[720px]">
+      <nav class="border-t border-[var(--line)] pt-8" aria-label="文章导航">
+        <p class="eyebrow mb-6">Continue reading</p>
+        <div class="grid gap-8 sm:grid-cols-2">
+          {
+            olderPost && (
+              <a href={getBlogUrl(olderPost)} class="group border-t border-[var(--line)] pt-4">
+                <span class="block text-[11px] text-[var(--faint)]">← 较早一篇</span>
+                <span class="display-serif mt-3 block text-xl leading-7 transition-colors group-hover:text-[var(--accent)]">{olderPost.data.title}</span>
+              </a>
+            )
+          }
+          {
+            newerPost && (
+              <a href={getBlogUrl(newerPost)} class="group border-t border-[var(--line)] pt-4 sm:text-right">
+                <span class="block text-[11px] text-[var(--faint)]">较新一篇 →</span>
+                <span class="display-serif mt-3 block text-xl leading-7 transition-colors group-hover:text-[var(--accent)]">{newerPost.data.title}</span>
+              </a>
+            )
+          }
+        </div>
+      </nav>
+    </div>
   </main>
 
   <Footer />
 </Layout>
+
+<script>
+  const article = document.querySelector<HTMLElement>('.article-body');
+  const progress = document.getElementById('reading-progress');
+
+  function updateReadingProgress() {
+    if (!article || !progress) return;
+    const start = article.offsetTop;
+    const distance = Math.max(article.offsetHeight - window.innerHeight, 1);
+    const ratio = Math.min(Math.max((window.scrollY - start) / distance, 0), 1);
+    progress.style.width = `${ratio * 100}%`;
+  }
+
+  window.addEventListener('scroll', updateReadingProgress, { passive: true });
+  window.addEventListener('resize', updateReadingProgress);
+  updateReadingProgress();
+</script>

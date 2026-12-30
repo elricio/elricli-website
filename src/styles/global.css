@@ -2,85 +2,438 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  color-scheme: light;
+  --paper: #f4f1ea;
+  --surface: #faf8f3;
+  --ink: #20231f;
+  --muted: #666a61;
+  --faint: #6b6e65;
+  --line: #d7d4ca;
+  --accent: #a34a32;
+  --accent-soft: #e9d8cd;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-display: "Iowan Old Style", "Baskerville", "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  --font-reading: "Charter", "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+}
+
+.dark {
+  color-scheme: dark;
+  --paper: #141612;
+  --surface: #1b1e19;
+  --ink: #ece8dd;
+  --muted: #aaa99d;
+  --faint: #85877b;
+  --line: #353930;
+  --accent: #df9074;
+  --accent-soft: #47352d;
+}
+
+html {
+  background: var(--paper);
+  scroll-padding-top: 7rem;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  text-rendering: optimizeLegibility;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
 @layer base {
   :focus-visible {
-    @apply outline-2 outline-offset-4 outline-indigo-600 dark:outline-indigo-400;
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
   }
 
-  article h1,
-  article h2,
-  article h3,
-  article h4 {
-    @apply font-bold text-slate-900 dark:text-white;
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .site-container {
+    @apply mx-auto w-full max-w-[1240px] px-6 md:px-10;
   }
 
-  article h2 {
-    @apply mt-10 mb-4 text-2xl;
+  .eyebrow {
+    color: var(--accent);
+    font-size: 0.6875rem;
+    font-weight: 650;
+    letter-spacing: 0.2em;
+    line-height: 1.5;
+    text-transform: uppercase;
   }
 
-  article h3 {
-    @apply mt-8 mb-3 text-xl;
+  .display-serif {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.035em;
   }
 
-  article p {
-    @apply mb-4 leading-relaxed text-slate-600 dark:text-slate-300;
+  .site-header {
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(18px);
   }
 
-  article ul,
-  article ol {
-    @apply mb-4 pl-6 text-slate-600 dark:text-slate-300;
+  .brand-mark {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    line-height: 1;
   }
 
-  article ul {
-    @apply list-disc;
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.5rem 0;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    transition: color 160ms ease;
   }
 
-  article ol {
-    @apply list-decimal;
+  .nav-link::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background: var(--accent);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 180ms ease;
   }
 
-  article li {
-    @apply mb-2;
+  .nav-link:hover,
+  .nav-link[data-active="true"] {
+    color: var(--ink);
   }
 
-  article a {
-    @apply text-indigo-600 hover:underline dark:text-indigo-400;
+  .nav-link:hover::after,
+  .nav-link[data-active="true"]::after {
+    transform: scaleX(1);
+    transform-origin: left;
   }
 
-  article strong {
-    @apply font-semibold text-slate-900 dark:text-white;
+  .nav-index {
+    color: var(--faint);
+    font-family: var(--font-display);
+    font-size: 0.625rem;
   }
 
-  article code {
-    @apply rounded bg-slate-100 px-1 py-0.5 text-sm font-medium text-slate-800 dark:bg-slate-800 dark:text-slate-200;
+  .icon-button {
+    display: inline-flex;
+    width: 2.5rem;
+    height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    transition: border-color 160ms ease, color 160ms ease, transform 160ms ease;
   }
 
-  article pre {
-    @apply mb-4 overflow-x-auto rounded-lg bg-slate-900 p-4 text-sm text-slate-100;
+  .icon-button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: rotate(-6deg);
   }
 
-  article pre code {
-    @apply bg-transparent p-0 text-slate-100;
+  .arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--ink);
+    font-size: 0.875rem;
+    font-weight: 600;
   }
 
-  article blockquote {
-    @apply mb-4 border-l-4 border-indigo-300 pl-4 italic text-slate-600 dark:border-indigo-700 dark:text-slate-300;
+  .arrow-link .arrow {
+    display: inline-flex;
+    width: 2.25rem;
+    height: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
   }
 
-  article table {
-    @apply mb-4 block w-full max-w-full overflow-x-auto border-collapse text-sm;
+  .arrow-link:hover .arrow {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--paper);
+    transform: translateX(3px);
   }
 
-  article th {
-    @apply border border-slate-200 bg-slate-50 px-3 py-2 text-left font-semibold text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white;
+  .filter-pill {
+    position: relative;
+    flex: none;
+    padding: 0.625rem 0;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    transition: color 160ms ease;
   }
 
-  article td {
-    @apply border border-slate-200 px-3 py-2 text-slate-600 dark:border-slate-700 dark:text-slate-300;
+  .filter-pill::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background: var(--accent);
+    content: "";
+    transform: scaleX(0);
+    transition: transform 160ms ease;
   }
 
-  article img {
-    @apply mx-auto my-6 h-auto max-w-full rounded-lg;
+  .filter-pill:hover,
+  .filter-pill[data-active="true"] {
+    color: var(--accent);
+  }
+
+  .filter-pill[data-active="true"]::after {
+    transform: scaleX(1);
+  }
+
+  .tag-pill {
+    font-size: 0.75rem;
+  }
+
+  .series-number {
+    color: transparent;
+    font-family: var(--font-display);
+    font-size: clamp(9rem, 18vw, 14rem);
+    font-weight: 400;
+    letter-spacing: -0.09em;
+    line-height: 0.78;
+    -webkit-text-stroke: 1px #737b69;
+  }
+}
+
+.article-body {
+  color: var(--ink);
+  font-family: var(--font-reading);
+  font-size: 1.125rem;
+  line-height: 2;
+  overflow-wrap: break-word;
+}
+
+.article-body > :first-child {
+  margin-top: 0;
+}
+
+.article-body h1,
+.article-body h2,
+.article-body h3,
+.article-body h4 {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.45;
+  scroll-margin-top: 7rem;
+}
+
+.article-body h2 {
+  margin: 3.75rem 0 1.25rem;
+  font-size: 1.75rem;
+}
+
+.article-body h2::before {
+  margin-right: 0.65rem;
+  color: var(--accent);
+  content: "§";
+  font-size: 0.8em;
+  font-weight: 400;
+}
+
+.article-body h3 {
+  margin: 2.75rem 0 1rem;
+  font-size: 1.35rem;
+}
+
+.article-body h4 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.125rem;
+}
+
+.article-body p {
+  margin: 0 0 1.4rem;
+}
+
+.article-body ul,
+.article-body ol {
+  margin: 0 0 1.5rem;
+  padding-left: 1.5rem;
+}
+
+.article-body ul {
+  list-style: none;
+}
+
+.article-body ul > li {
+  position: relative;
+}
+
+.article-body ul > li::before {
+  position: absolute;
+  top: 0;
+  left: -1.15rem;
+  color: var(--accent);
+  content: "—";
+}
+
+.article-body ol {
+  list-style: decimal;
+}
+
+.article-body li {
+  margin-bottom: 0.55rem;
+  padding-left: 0.2rem;
+}
+
+.article-body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.article-body a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.article-body strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.article-body code {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface);
+  padding: 0.12rem 0.35rem;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 0.82em;
+}
+
+.article-body pre {
+  margin: 0 0 1.75rem;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid #353930;
+  border-radius: 4px;
+  background: #1b1e19;
+  padding: 1.25rem 1.4rem;
+  color: #ece8dd;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 0.875rem;
+  line-height: 1.75;
+}
+
+.article-body pre code {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.article-body blockquote {
+  margin: 2.25rem 0;
+  border-left: 2px solid var(--accent);
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  color: var(--muted);
+  font-size: 1.2em;
+  font-style: normal;
+  line-height: 1.85;
+}
+
+.article-body blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.article-body hr {
+  margin: 3rem 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.article-body table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 1.75rem;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.article-body th {
+  border-bottom: 1px solid var(--ink);
+  padding: 0.75rem 1rem;
+  color: var(--ink);
+  font-weight: 650;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.article-body td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.75rem 1rem;
+  color: var(--muted);
+}
+
+.article-body img {
+  height: auto;
+  max-width: 100%;
+  margin: 2.25rem auto;
+  border-radius: 3px;
+}
+
+.article-body figcaption {
+  margin-top: -1.25rem;
+  color: var(--faint);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .article-body {
+    font-size: 1.0625rem;
+    line-height: 1.95;
+  }
+
+  .article-body h2 {
+    margin-top: 3rem;
+    font-size: 1.5rem;
+  }
+
+  .article-body pre {
+    margin-right: -0.25rem;
+    margin-left: -0.25rem;
+    padding: 1rem;
   }
 }
 

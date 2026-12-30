@@ -10,8 +10,7 @@
     "title": "在线简历",
     "description": "个人在线简历应用，使用 TypeScript 开发，展示工作经历、技能与项目成果，支持在线预览与打印。",
     "tags": ["TypeScript", "HTML", "CSS"],
-    "github": "https://github.com/elricio/resume",
-    "demo": "https://www.elricli.com/resume"
+    "github": "https://github.com/elricio/resume"
   },
   {
     "title": "Vue 后台管理系统",
@@ -30,11 +29,5 @@
     "description": "基于微信小程序的天气应用，支持实时天气查询、多城市切换，界面清晰简洁。",
     "tags": ["JavaScript", "微信小程序"],
     "github": "https://github.com/elricio/shanxi-weather"
-  },
-  {
-    "title": "Vue PDF 查看器",
-    "description": "基于 Vue.js 的 PDF 文件在线查看组件，支持翻页、缩放等基础阅读功能。",
-    "tags": ["Vue", "JavaScript", "PDF"],
-    "github": "https://github.com/elricio/vue-pdf"
   }
 ]

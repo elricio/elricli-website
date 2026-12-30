@@ -8,7 +8,7 @@
 - `/about` 关于我：详细介绍、技术栈、经历
 - `/blog` 博客：技术文章列表（支持标签筛选）
 - `/blog/:slug` 博客文章详情（Markdown）
-- `/projects` 项目：作品集展示（导航与首页入口已暂时隐藏，路由本身仍可访问）
+- `/projects` 项目：作品集展示（主导航与页脚均可访问）
 - `/contact` 联系：邮箱与社交媒体
 
 ## 项目结构
@@ -51,9 +51,9 @@ npx playwright install chromium
 npm test
 ```
 
-`npm test` 会自动构建并启动本地预览，覆盖博客筛选、主题持久化、移动菜单、文章 SEO 和订阅文件。GitHub Actions 会在推送和 Pull Request 时执行类型检查、构建及交互测试。
+`npm test` 会自动构建并启动本地预览，覆盖筛选状态与无障碍语义、主题持久化、移动菜单、文章目录、社交分享图、项目入口、响应式布局和订阅文件。GitHub Actions 会在推送和 Pull Request 时执行类型检查、构建及交互测试。
 
-站点同时生成 `/sitemap-index.xml`、`/robots.txt` 和 `/rss.xml`。
+站点同时生成 `/sitemap-index.xml`、`/robots.txt` 和 `/rss.xml`。默认社交分享图位于 `public/og-default.jpg`，单页可通过 `Layout` 的 `image` 属性覆盖。
 
 ## 部署到 Cloudflare Pages
 

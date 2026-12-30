@@ -7,13 +7,18 @@ import Footer from '../components/Footer.astro';
 <Layout title="页面未找到 | Elric Li" description="你访问的页面不存在。" noindex>
   <Header />
 
-  <main id="main-content" class="mx-auto max-w-3xl px-6 py-24 text-center md:py-32">
-    <p class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">404</p>
-    <h1 class="mt-3 text-3xl font-bold md:text-4xl">页面未找到</h1>
-    <p class="mt-4 text-slate-600 dark:text-slate-300">地址可能已变更，或者你访问的页面不存在。</p>
-    <div class="mt-8 flex justify-center gap-4">
-      <a href="/" class="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700">返回首页</a>
-      <a href="/blog" class="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-semibold hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">查看博客</a>
+  <main id="main-content" class="site-container flex min-h-[65svh] flex-col justify-center py-20">
+    <p class="eyebrow">Error / 404</p>
+    <div class="mt-6 grid gap-8 md:grid-cols-[0.7fr_1fr] md:items-end">
+      <p class="display-serif text-[clamp(8rem,20vw,16rem)] leading-none text-[var(--line)]" aria-hidden="true">404</p>
+      <div class="md:pb-8">
+        <h1 class="display-serif text-4xl md:text-5xl">这一页尚未写下<span class="text-[var(--accent)]">。</span></h1>
+        <p class="mt-5 text-sm leading-7 text-[var(--muted)]">地址可能已变更，或者你访问的页面不存在。</p>
+        <div class="mt-8 flex gap-7">
+          <a href="/" class="arrow-link"><span class="arrow" aria-hidden="true">←</span>返回首页</a>
+          <a href="/blog" class="self-center text-sm text-[var(--muted)] underline decoration-[var(--line)] underline-offset-8 hover:text-[var(--accent)]">查看写作</a>
+        </div>
+      </div>
     </div>
   </main>
 

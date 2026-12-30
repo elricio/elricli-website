@@ -1,9 +1,9 @@
 ---
 const navItems = [
   { href: '/', label: '首页' },
-  { href: '/about', label: '关于我' },
-  { href: '/blog', label: '博客' },
-  // { href: '/projects', label: '项目' },
+  { href: '/about', label: '关于' },
+  { href: '/blog', label: '写作' },
+  { href: '/projects', label: '项目' },
   { href: '/contact', label: '联系' }
 ];
 
@@ -13,28 +13,33 @@ const isCurrentPage = (href: string) => currentPath === href || currentPath.star
 
 <a
   href="#main-content"
-  class="fixed left-4 top-4 z-[60] -translate-y-24 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition-transform focus:translate-y-0"
+  class="fixed left-4 top-4 z-[80] -translate-y-24 bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--paper)] transition-transform focus:translate-y-0"
 >
   跳到正文
 </a>
 
-<header class="sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-950/80">
-  <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-    <a href="/" class="text-lg font-bold tracking-tight">Elric Li</a>
+<header class="site-header sticky top-0 z-50">
+  <div class="site-container flex h-[76px] items-center justify-between">
+    <a href="/" class="group flex items-center gap-3" aria-label="Elric Li 首页">
+      <span class="brand-mark">E<span class="text-[var(--accent)]">.</span></span>
+      <span class="hidden flex-col border-l border-[var(--line)] pl-3 sm:flex">
+        <span class="text-[11px] font-semibold tracking-[0.2em]">ELRIC LI</span>
+        <span class="mt-0.5 text-[8px] tracking-[0.16em] text-[var(--faint)]">CODE & COGNITION</span>
+      </span>
+    </a>
 
-    <nav class="hidden gap-6 text-sm font-medium md:flex" aria-label="主导航">
+    <nav class="hidden gap-5 md:flex lg:gap-8" aria-label="主导航">
       {
-        navItems.map((item) => {
+        navItems.map((item, index) => {
           const isActive = isCurrentPage(item.href);
           return (
             <a
               href={item.href}
               aria-current={isActive ? 'page' : undefined}
-              class:list={[
-                'transition-colors hover:text-indigo-600 dark:hover:text-indigo-400',
-                isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-600 dark:text-slate-400'
-              ]}
+              class="nav-link"
+              data-active={String(isActive)}
             >
+              <span class="nav-index">0{index + 1}</span>
               {item.label}
             </a>
           );
@@ -42,25 +47,23 @@ const isCurrentPage = (href: string) => currentPath === href || currentPath.star
       }
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-2.5">
       <button
         type="button"
         id="theme-toggle"
-        class="rounded-lg p-2 text-slate-600 transition-colors hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
+        class="icon-button"
         aria-label="切换主题"
         aria-pressed="false"
         title="切换主题"
       >
-        <!-- 太阳（暗色模式下显示，点击切换为亮色） -->
-        <svg id="sun-icon" class="hidden size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg id="sun-icon" class="hidden size-[17px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4"></circle>
           <path d="M12 2v2"></path><path d="M12 20v2"></path>
           <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
           <path d="M2 12h2"></path><path d="M20 12h2"></path>
           <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
         </svg>
-        <!-- 月亮（亮色模式下显示，点击切换为暗色） -->
-        <svg id="moon-icon" class="size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg id="moon-icon" class="size-[17px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
         </svg>
       </button>
@@ -68,33 +71,30 @@ const isCurrentPage = (href: string) => currentPath === href || currentPath.star
       <button
         type="button"
         id="mobile-menu-button"
-        class="rounded-lg p-2 md:hidden"
+        class="icon-button md:hidden"
         aria-label="打开菜单"
         aria-controls="mobile-menu"
         aria-expanded="false"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="8" x2="20" y2="8"></line>
+          <line x1="4" y1="16" x2="20" y2="16"></line>
         </svg>
       </button>
     </div>
   </div>
 
-  <div
-    id="mobile-menu"
-    class="hidden border-t border-slate-200 bg-white px-6 py-4 dark:border-slate-800 dark:bg-slate-950 md:hidden"
-  >
-    <nav class="flex flex-col gap-4 text-sm font-medium" aria-label="移动端导航">
+  <div id="mobile-menu" class="hidden border-t border-[var(--line)] bg-[var(--paper)] px-6 py-5 md:hidden">
+    <nav class="mx-auto flex max-w-[1240px] flex-col" aria-label="移动端导航">
       {
-        navItems.map((item) => (
+        navItems.map((item, index) => (
           <a
             href={item.href}
             aria-current={isCurrentPage(item.href) ? 'page' : undefined}
-            class="text-slate-600 transition-colors hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
+            class="flex items-center justify-between border-b border-[var(--line)] py-4 text-sm text-[var(--muted)] last:border-0 hover:text-[var(--accent)]"
           >
-            {item.label}
+            <span>{item.label}</span>
+            <span class="nav-index">0{index + 1}</span>
           </a>
         ))
       }
