@@ -84,7 +84,7 @@ const tocHeadings = headings.filter((heading) => heading.depth === 2 || heading.
               <ol class="space-y-3">
                 {tocHeadings.map((heading) => (
                   <li class:list={[heading.depth === 3 && 'pl-3']} data-depth={heading.depth}>
-                    <a href={`#${heading.slug}`} class="group flex gap-2 text-[11px] leading-5 text-[var(--faint)] transition-colors hover:text-[var(--accent)]">
+                    <a href={`#${heading.slug}`} data-toc-link class="group flex gap-2 text-[11px] leading-5 text-[var(--faint)] transition-colors hover:text-[var(--accent)]">
                       <span>{heading.text}</span>
                     </a>
                   </li>
@@ -143,6 +143,53 @@ const tocHeadings = headings.filter((heading) => heading.depth === 2 || heading.
   window.addEventListener('scroll', updateReadingProgress, { passive: true });
   window.addEventListener('resize', updateReadingProgress);
   updateReadingProgress();
+
+  // 目录滚动定位：高亮当前正在阅读的章节
+  const tocSections = Array.from(document.querySelectorAll<HTMLAnchorElement>('nav[aria-label="本文目录"] a[data-toc-link]'))
+    .map((link) => {
+      const id = decodeURIComponent((link.getAttribute('href') ?? '').replace(/^#/, ''));
+      const heading = id ? document.getElementById(id) : null;
+      return heading ? { link, heading } : null;
+    })
+    .filter((section): section is { link: HTMLAnchorElement; heading: HTMLElement } => section !== null);
+
+  if (tocSections.length > 0) {
+    const siteHeader = document.querySelector<HTMLElement>('.site-header');
+    let activeLink: HTMLAnchorElement | null = null;
+    let tocFrame = 0;
+
+    const updateTocHighlight = () => {
+      tocFrame = 0;
+      const threshold = (siteHeader?.getBoundingClientRect().bottom ?? 0) + 32;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+
+      let current: (typeof tocSections)[number] | null = null;
+      if (atBottom) {
+        current = tocSections[tocSections.length - 1];
+      } else {
+        for (const section of tocSections) {
+          if (section.heading.getBoundingClientRect().top <= threshold) current = section;
+          else break;
+        }
+      }
+
+      const nextLink = current?.link ?? null;
+      if (nextLink === activeLink) return;
+      activeLink?.removeAttribute('aria-current');
+      nextLink?.setAttribute('aria-current', 'location');
+      activeLink = nextLink;
+    };
+
+    const requestTocUpdate = () => {
+      if (tocFrame) return;
+      tocFrame = requestAnimationFrame(updateTocHighlight);
+    };
+
+    window.addEventListener('scroll', requestTocUpdate, { passive: true });
+    window.addEventListener('resize', requestTocUpdate);
+    window.addEventListener('hashchange', requestTocUpdate);
+    updateTocHighlight();
+  }
 
   // Mermaid 图表：仅当文章包含 ```mermaid 代码块时才加载 mermaid
   const mermaidBlocks = Array.from(article?.querySelectorAll<HTMLElement>('pre.mermaid') ?? []);

@@ -58,6 +58,25 @@ test('文章目录保留原标题且不添加重复编号', async ({ page }) => 
   await expect(firstTocItem.locator('a > span')).toHaveCount(1);
 });
 
+test('文章目录随滚动高亮当前章节', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/blog/windows-config-guide/');
+  const toc = page.locator('nav[aria-label="本文目录"]');
+  await expect(toc).toBeVisible();
+
+  const target = page.locator('.article-body h2').nth(1);
+  const id = await target.getAttribute('id');
+  expect(id).toBeTruthy();
+  await target.evaluate((element) => {
+    const top = element.getBoundingClientRect().top + window.scrollY - 20;
+    window.scrollTo({ top, behavior: 'instant' });
+  });
+
+  const activeLink = toc.locator(`a[href="#${id}"]`);
+  await expect(activeLink).toHaveAttribute('aria-current', 'location');
+  await expect(toc.locator('a[aria-current="location"]')).toHaveCount(1);
+});
+
 test('项目模块隐藏公开展示入口，简历链接指向可用地址', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('header a[href="/projects"]')).toHaveCount(0);

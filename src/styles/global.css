@@ -471,6 +471,12 @@ body {
   white-space: pre-wrap;
 }
 
+/* 文章左侧目录：当前阅读章节高亮 */
+[data-toc-link][aria-current="location"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
 @media (max-width: 640px) {
   .article-body {
     font-size: 1.0625rem;
